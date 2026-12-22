@@ -1,4 +1,4 @@
-/** FloorGuard Contractor Engine — calculation core (ECOS-parity kit math).
+/** Floorguard Contractor Engine — calculation core (ECOS-parity kit math).
  * No React. Layer formulas and 1.10 gal buffer match ECOS App.jsx.
  */
 
@@ -744,6 +744,10 @@ export function buildOrderList(layers, tier, answers = {}) {
         productLabel = `E-Poly Pigment — ${answers.baseCoatColor} (off stocking list — verify MSRP; temp @ Black list)`;
       }
       lines.push({
+        productKey: pk,
+        sku: `${pk}:${kit.size}`,
+        kitGals: kit.gals || null,
+        kitLbs: kit.lbs || null,
         product: productLabel,
         layer: layer.label,
         notes: layer.notes || "",

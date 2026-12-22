@@ -105,11 +105,11 @@ export const NETWORK = [
 export const ORDER_SPARK = [18, 22, 19, 28, 26, 34, 31, 40, 38, 46];
 
 export const LOCATIONS = [
-  { name: "FloorGuard Midwest", amount: 18420 },
-  { name: "FloorGuard Pittsburgh", amount: 14210 },
-  { name: "FloorGuard Chicago", amount: 12180 },
-  { name: "FloorGuard Ohio", amount: 9860 },
-  { name: "FloorGuard Indiana", amount: 7420 },
+  { name: "Floorguard Midwest", amount: 18420 },
+  { name: "Floorguard Pittsburgh", amount: 14210 },
+  { name: "Floorguard Chicago", amount: 12180 },
+  { name: "Floorguard Ohio", amount: 9860 },
+  { name: "Floorguard Indiana", amount: 7420 },
 ];
 
 export const PRODUCTS = [

@@ -1,5 +1,5 @@
 /**
- * Sample FloorGuard corporate reporting — illustrative CFO pack.
+ * Sample Floorguard corporate reporting — illustrative CFO pack.
  * Anchored to ~$95M annual revenue assumption (not live ERP).
  * As of Nov 7, 2026.
  */
@@ -236,11 +236,11 @@ export const CATEGORY_VOLUME = [
 ];
 
 export const LOCATION_YTD = [
-  { name: "FloorGuard Midwest", amount: 21120000, share: 0.26 },
-  { name: "FloorGuard Chicago", amount: 14610000, share: 0.18 },
-  { name: "FloorGuard Pittsburgh", amount: 12180000, share: 0.15 },
-  { name: "FloorGuard Ohio", amount: 9744000, share: 0.12 },
-  { name: "FloorGuard Indiana", amount: 7308000, share: 0.09 },
+  { name: "Floorguard Midwest", amount: 21120000, share: 0.26 },
+  { name: "Floorguard Chicago", amount: 14610000, share: 0.18 },
+  { name: "Floorguard Pittsburgh", amount: 12180000, share: 0.15 },
+  { name: "Floorguard Ohio", amount: 9744000, share: 0.12 },
+  { name: "Floorguard Indiana", amount: 7308000, share: 0.09 },
   { name: "Other distributors", amount: 16200000, share: 0.2 },
 ];
 

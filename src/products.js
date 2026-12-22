@@ -1947,7 +1947,7 @@ function _alias(targetKey, name, kitOverrides) {
 export const PRODUCTS = {
   ..._BASE_PRODUCTS,
   hyperbond: _alias("hyperbond_clear", "HyperBOND (Clear)"),
-  /** Faster HyperBOND chemistry — same list price as clear until FloorGuard confirms Turbo sheet. */
+  /** Faster HyperBOND chemistry — same list price as clear until Floorguard confirms Turbo sheet. */
   hyperbond_turbo: _alias("hyperbond_clear", "HyperBOND Turbo (Clear)"),
   dt454_turbo: _alias("dt454_clear", "DT-454 Turbo"),
   aspartic85: _alias("aspartic85_slow_low", "Aspartic 85 Slow Go (Low Odor)"),

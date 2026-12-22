@@ -87,7 +87,14 @@ function PhoneShell({ title, children, footer }) {
   );
 }
 
-export default function FreeCalculator({ onOpenStore, membershipTier: membershipProp, onMembershipChange }) {
+export default function FreeCalculator({
+  onOpenStore,
+  membershipTier: membershipProp,
+  onMembershipChange,
+  distributorName = "Floorguard Midwest",
+  buyingTierLock = null,
+  hidePlans = false,
+}) {
   const [membershipTier, setMembershipTier] = useState(membershipProp || loadMembership);
   const [buyingTier, setBuyingTier] = useState(loadBuyingTier);
   const [answers, setAnswers] = useState({
@@ -154,7 +161,8 @@ export default function FreeCalculator({ onOpenStore, membershipTier: membership
   const systemLocked = Boolean(systemKey) && isFree && !FREE_UNLOCKED_SYSTEMS.has(systemKey);
   const otherIndoor = answers.location === "interior" ? getFullLocationSystemKeys("interior").filter((k) => k !== systemKey) : [];
 
-  const priceSheetKey = buying.legacyKey || "msrp";
+  const priceSheetKey = buyingTierLock?.key || buying.legacyKey || "msrp";
+  const buyingLabel = buyingTierLock?.label || buying.label;
 
   const results = useMemo(() => {
     if (!systemKey || systemLocked) return null;
@@ -310,33 +318,37 @@ export default function FreeCalculator({ onOpenStore, membershipTier: membership
       <div className="stage-intro">
         <div>
           <div className="eyebrow">Contractor</div>
-          <h1>Quote the FloorGuard system</h1>
+          <h1>Quote the Floorguard system</h1>
           <p>
-            Build the system, set price and margin, then send the material order. Free unlocks outdoor and indoor residential flake.
+            Build the system, set price and margin, then send the material order. {hidePlans ? "Bronze" : "Free"} unlocks outdoor and indoor residential flake.
           </p>
         </div>
         <div className="tier-pair">
-          <div className="tier-chip membership">
-            <span>App membership</span>
-            <strong>{membership.label}</strong>
-            <em>{membership.blurb} · what you pay Stripe for</em>
-          </div>
-          <div className="tier-chip buying">
-            <span>Store buying tier</span>
-            <strong>{buying.label}</strong>
-            <em>{buying.blurb} · volume with FloorGuard, not membership</em>
-            <div className="buying-picks">
-              {Object.entries(BUYING_TIERS).map(([id, tier]) => (
-                <button
-                  key={id}
-                  type="button"
-                  className={buyingTier === id ? "chip on" : "chip"}
-                  onClick={() => setBuying(id)}
-                >
-                  {tier.label}
-                </button>
-              ))}
+          {!hidePlans && (
+            <div className="tier-chip membership">
+              <span>App membership</span>
+              <strong>{membership.label}</strong>
+              <em>{membership.blurb} · what you pay Stripe for</em>
             </div>
+          )}
+          <div className="tier-chip buying">
+            <span>{buyingTierLock ? "Your price level" : "Store buying tier"}</span>
+            <strong>{buyingLabel}</strong>
+            <em>{buyingTierLock ? `Set by ${distributorName}` : `${buying.blurb} · volume with Floorguard, not membership`}</em>
+            {!buyingTierLock && (
+              <div className="buying-picks">
+                {Object.entries(BUYING_TIERS).map(([id, tier]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={buyingTier === id ? "chip on" : "chip"}
+                    onClick={() => setBuying(id)}
+                  >
+                    {tier.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -958,7 +970,7 @@ export default function FreeCalculator({ onOpenStore, membershipTier: membership
                       setToast(
                         allJobs.length > 1
                           ? `Consolidated PO · ${allJobs.length} jobs · ${money(totalTier)}`
-                          : "Order ready for FloorGuard Midwest."
+                          : `Order ready for ${distributorName}.`
                       );
                       onOpenStore?.({
                         results: {
@@ -978,7 +990,7 @@ export default function FreeCalculator({ onOpenStore, membershipTier: membership
                       setOrderJobs([]);
                     }}
                   >
-                    Submit order to FloorGuard Midwest
+                    Submit order to {distributorName}
                   </button>
                 </div>
               }
@@ -993,12 +1005,12 @@ export default function FreeCalculator({ onOpenStore, membershipTier: membership
               </div>
               <div className="store-chip">
                 <div>
-                  <strong>FloorGuard Products Midwest</strong>
+                  <strong>{distributorName}</strong>
                   <span>
-                    Buying {buying.label} · App {membership.label}
+                    Buying {buyingLabel} · App {membership.label}
                   </span>
                 </div>
-                <em>{buying.label}</em>
+                <em>{buyingLabel}</em>
               </div>
 
               {orderJobs.length > 0 && (
@@ -1095,7 +1107,7 @@ export default function FreeCalculator({ onOpenStore, membershipTier: membership
       {step === "submitted" && results && (
         <section className="submitted-card">
           <div className="kicker">Order understood</div>
-          <h2>Sent to FloorGuard Midwest</h2>
+          <h2>Sent to {distributorName}</h2>
           <p className="muted">
             {customerName} · {jobName} · {results.system.code} · {answers.color} on {answers.baseCoatColor} · {results.totals.sf}{" "}
             ft²

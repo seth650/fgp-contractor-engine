@@ -11,9 +11,9 @@ import {
 import "./App.css";
 
 const MODES = [
-  { id: "calculator", label: "Contractor", blurb: "Quote FloorGuard systems, see margin, send the material order." },
+  { id: "calculator", label: "Contractor", blurb: "Quote Floorguard systems, see margin, send the material order." },
   { id: "store", label: "Store", blurb: "Orders, pick lists, pickup, and buying tiers for this location." },
-  { id: "floorguard", label: "FloorGuard", blurb: "Network sample across locations. Corporate view only — sample figures." },
+  { id: "floorguard", label: "Floorguard", blurb: "Network sample across locations. Corporate view only — sample figures." },
 ];
 
 const STORE_NAV = [
@@ -150,7 +150,7 @@ export default function App() {
             <img
               className="brand-logo"
               src="/brand/fgp-logo-red.png"
-              alt="FloorGuard Products"
+              alt="Floorguard Products"
             />
             <div>
               <div className="eyebrow">Contractor Engine</div>
@@ -179,7 +179,7 @@ export default function App() {
         <section className="laptop">
           <aside>
             <div className="mark">
-              <img src="/brand/fgp-mark-white.png" alt="FloorGuard Products" className="aside-logo" />
+              <img src="/brand/fgp-mark-white.png" alt="Floorguard Products" className="aside-logo" />
               <strong>{mode === "store" ? "Midwest" : "Network"}</strong>
             </div>
             <nav>
@@ -194,7 +194,7 @@ export default function App() {
             <p>
               {mode === "store"
                 ? "Store role: this location’s orders only. Buying tiers stay on the contractor account."
-                : "FloorGuard corporate sample. One distributor does not see another’s customers."}
+                : "Floorguard corporate sample. One distributor does not see another’s customers."}
             </p>
           </aside>
 
@@ -333,7 +333,7 @@ export default function App() {
               <>
                 <div className="kicker">Your contractors</div>
                 <h2>Buying tier sits on the account</h2>
-                <p className="muted">Distributor sets Bronze / Silver / Gold. Wholesale numbers wait on FloorGuard’s price book.</p>
+                <p className="muted">Distributor sets Bronze / Silver / Gold. Wholesale numbers wait on Floorguard’s price book.</p>
                 <table>
                   <thead>
                     <tr>
